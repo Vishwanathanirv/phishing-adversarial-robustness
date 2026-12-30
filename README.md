@@ -1,77 +1,88 @@
-# Adversarial Robustness of Phishing URL Detectors
+# Feature-Mutability Impact on Adversarial Robustness of Phishing URL Detectors
 
-Multi-attack, multi-model evaluation of phishing URL classifiers under
-feature-mutability-aware adversarial threat models.
+Comprehensive experiment for the research plan: **"Adversarial Robustness Evaluation of ML-Based Phishing Detection Under Realistic Threat-Model Constraints"**, submitted to Professor Hayato Yamana, Waseda University.
 
-**Author:** Vishwanathan R  
-**Methodology:** Aung & Yamana (WI-IAT 2021, JIP 2024)
+## Motivation
 
-## Overview
+Existing adversarial evaluations of phishing URL detectors assume attackers can perturb **all** input features freely. In practice, a phishing attacker controls only a subset of URL features (e.g., domain name, path structure) while others are determined by infrastructure constraints (e.g., HTTPS certificate, DNS resolution time). This mismatch leads to overestimated attack success rates.
 
-This project evaluates how robust machine-learning phishing URL detectors are
-to adversarial perturbations when the attacker is constrained by realistic
-feature mutability.  Not every URL feature can be freely changed by an attacker:
-some are *permitted* (e.g., domain choice, path structure), some are *excluded*
-(e.g., valid HTTPS certificate), and some are *dependent* (computed from
-permitted features and must be recomputed after perturbation).
+This experiment classifies URL features by attacker controllability and demonstrates that realistic threat-model constraints drastically reduce measured adversarial risk—consistently across multiple attack methods, model architectures, and evaluation settings.
 
-### Key contributions
+## Key Results
 
-1. **Feature-mutability taxonomy** — 29 URL features classified as permitted,
-   excluded, or dependent.
-2. **Constrained vs. unconstrained attacks** — PGD, FGSM, and MI-FGSM under
-   both threat models.
-3. **Multi-model comparison** — MLP, Random Forest, and Gradient Boosting.
-4. **Bootstrap confidence intervals** — 1 000-sample CIs on adversarial metrics.
-5. **Permutation feature importance** coloured by mutability class.
-6. **Feature-subset ablation** — accuracy with permitted-only, dependent-only,
-   and complementary subsets.
-7. **Adversarial transferability** — cross-model evasion rates.
-8. **Adversarial training** — PGD-based adversarial training defence.
+### Multi-Attack Comparison (MLP, epsilon=1.0)
 
-## Repository structure
+| Attack  | ASR (Unconstrained) | ASR (Constrained) | Threat-Model Gap |
+|---------|--------------------:|-------------------:|-----------------:|
+| FGSM    | 80.0%               | 2.7%               | **77.3%**        |
+| PGD     | 92.7%               | 9.0%               | **83.7%**        |
+| MI-FGSM | 92.9%               | 9.0%               | **83.9%**        |
 
-```
-├── feature_extraction.py      # 29-feature URL extraction
-├── feature_mutability.py      # Permitted / excluded / dependent classification
-├── run_experiment.py          # Core PGD experiment (MLP)
-├── extended_experiment.py     # Multi-attack, multi-model extended experiment
-├── requirements.txt
-├── results/
-│   ├── comprehensive_results.png
-│   ├── feature_analysis.png
-│   ├── experiment_results.json
-│   └── extended/
-│       ├── ablation_study.png
-│       ├── confidence_intervals.png
-│       ├── feature_importance.png
-│       ├── model_comparison.png
-│       ├── multi_attack_comparison.png
-│       ├── transferability.png
-│       └── metrics.json
-```
+### Statistical Validation (PGD, epsilon=1.0)
 
-## Quick start
+| Condition     | Mean ASR | 95% Bootstrap CI |
+|---------------|----------|------------------|
+| Unconstrained | 0.928    | [0.911, 0.941]   |
+| Constrained   | 0.088    | [0.070, 0.097]   |
+
+### Adversarial Training
+
+| Epsilon | Standard ASR | Adversarially Trained ASR | Reduction |
+|---------|-------------|---------------------------|-----------|
+| 1.0     | 9.0%        | **0.3%**                  | **96.7%** |
+| 2.0     | 50.9%       | **2.9%**                  | **94.3%** |
+
+### Adversarial Transferability
+
+| Source -> Target          | Transfer ASR |
+|--------------------------|-------------|
+| MLP -> Random Forest      | **0.07%**   |
+| MLP -> Gradient Boosting  | **1.2%**    |
+
+### Ablation Study
+
+| Condition         | Features | F1     |
+|-------------------|----------|--------|
+| All features      | 29       | 1.0000 |
+| Permitted only    | 13       | 0.9983 |
+| Dependent only    | 15       | 0.9983 |
+| Without permitted | 16       | 0.9997 |
+
+## Methodology
+
+Building on the segmentation-based URL feature extraction of Aung and Yamana (WI-IAT 2021) and the follow-up PhiSN system (Aung and Yamana, JIP 2024):
+
+1. **Feature Extraction**: 29 URL-based features including length, count, ratio, entropy, boolean, segmentation-based, and TLD features
+2. **Feature-Mutability Classification**: Each feature classified as Permitted (13), Dependent (15), or Excluded (1)
+3. **Models**: MLP (PyTorch, 128-64-32-1), Random Forest (200 trees), Gradient Boosting (200 trees)
+4. **Attacks**: FGSM (single-step), PGD (200-step iterative), MI-FGSM (momentum)
+5. **Defense**: Adversarial training with constrained PGD examples
+6. **Validation**: Bootstrap confidence intervals (1000 resamples, 95% CI)
+
+## Repository Structure
+
+- `feature_extraction.py` — 29-feature URL extraction with segmentation
+- `feature_mutability.py` — Feature classification (Permitted/Dependent/Excluded)
+- `run_experiment.py` — Core experiment: data, train, PGD attack, figures
+- `extended_experiment.py` — Extended: multi-attack, multi-model, ablation, transferability
+- `results/` — Core results (PNGs + metrics.json)
+- `results/extended/` — Extended results (PNGs + metrics.json)
+
+## Usage
 
 ```bash
-pip install -r requirements.txt
-python run_experiment.py          # core experiment
-python extended_experiment.py     # extended multi-attack evaluation
+pip install torch numpy pandas scikit-learn matplotlib scipy
+python run_experiment.py
+python extended_experiment.py
 ```
 
-## Results summary
+## References
 
-| Attack | ε   | Constrained Acc | Unconstrained Acc |
-|--------|-----|-----------------|-------------------|
-| PGD    | 0.5 | 0.827           | 0.760             |
-| PGD    | 1.0 | 0.080           | 0.056             |
-| FGSM   | 0.5 | 0.907           | 0.849             |
-| MI-FGSM| 0.5 | 0.889           | 0.826             |
+1. E. S. Aung and H. Yamana, "Segmentation-based Phishing URL Detection," WI-IAT, 2021.
+2. E. S. Aung and H. Yamana, "PhiSN: Phishing URL Detection Using Segmentation and NLP Features," JIP, 2024.
+3. V. Widodo and H. Yamana, "PhishLite: A Client-Side Phishing Detection Utilizing URL and Web Content," SVCC, 2026.
+4. Vishwanathan R, "Fixed Generations or Fixed Budgets? How the Evaluation Protocol Changes the Verdict on Surrogate-Assisted Differential Evolution for Few-Pixel Attacks," IEEE ICDSG, 2026. (Best Paper and Best Presenter Award)
 
-Constrained attacks (respecting feature mutability) consistently achieve lower
-evasion rates than unconstrained attacks, confirming that realistic threat
-modelling matters for phishing detector evaluation.
+## Author
 
-## License
-
-MIT
+**Vishwanathan R**
