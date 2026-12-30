@@ -1,0 +1,41 @@
+{
+  "clean_accuracy": 1.0,
+  "clean_f1": 1.0,
+  "clean_precision": 1.0,
+  "clean_recall": 1.0,
+  "clean_auc": 1.0,
+  "epsilons": [
+    0.5,
+    1.0,
+    2.0,
+    3.0
+  ],
+  "accuracy_unconstrained": [
+    0.7603333333333333,
+    0.056,
+    0.0,
+    0.0
+  ],
+  "accuracy_constrained": [
+    0.8273333333333334,
+    0.07966666666666666,
+    0.0,
+    0.0
+  ],
+  "f1_unconstrained": [
+    0.7774682760755184,
+    0.10606060606060606,
+    0.0,
+    0.0
+  ],
+  "f1_constrained": [
+    0.833547557840617,
+    0.1475764124729855,
+    0.0,
+    0.0
+  ],
+  "adversarial_training": {
+    "clean_accuracy": 1.0,
+    "robust_accuracy": 0.162
+  }
+}

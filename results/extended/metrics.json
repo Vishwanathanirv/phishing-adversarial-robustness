@@ -1,0 +1,250 @@
+{
+  "model_metrics": {
+    "MLP": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auc": 1.0
+    },
+    "Random Forest": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auc": 1.0
+    },
+    "Gradient Boosting": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auc": 1.0
+    }
+  },
+  "attack_results": {
+    "FGSM_0.5_constrained": {
+      "accuracy": 0.9066666666666666,
+      "f1": 0.907100199071002,
+      "precision": 0.9029062087186261,
+      "recall": 0.9113333333333333
+    },
+    "FGSM_0.5_unconstrained": {
+      "accuracy": 0.849,
+      "f1": 0.8547611413914716,
+      "precision": 0.8233477455219271,
+      "recall": 0.8886666666666667
+    },
+    "FGSM_1.0_constrained": {
+      "accuracy": 0.137,
+      "f1": 0.23605783416937148,
+      "precision": 0.21175224986765484,
+      "recall": 0.26666666666666666
+    },
+    "FGSM_1.0_unconstrained": {
+      "accuracy": 0.08933333333333333,
+      "f1": 0.16350275566442132,
+      "precision": 0.15118912797281994,
+      "recall": 0.178
+    },
+    "FGSM_2.0_constrained": {
+      "accuracy": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "FGSM_2.0_unconstrained": {
+      "accuracy": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "PGD_0.5_constrained": {
+      "accuracy": 0.8273333333333334,
+      "f1": 0.833547557840617,
+      "precision": 0.8045905707196029,
+      "recall": 0.8646666666666667
+    },
+    "PGD_0.5_unconstrained": {
+      "accuracy": 0.7603333333333333,
+      "f1": 0.7774682760755184,
+      "precision": 0.7255921432697863,
+      "recall": 0.8373333333333334
+    },
+    "PGD_1.0_constrained": {
+      "accuracy": 0.07966666666666666,
+      "f1": 0.1475764124729855,
+      "precision": 0.1374353076480736,
+      "recall": 0.15933333333333333
+    },
+    "PGD_1.0_unconstrained": {
+      "accuracy": 0.056,
+      "f1": 0.10606060606060606,
+      "precision": 0.10071942446043165,
+      "recall": 0.112
+    },
+    "PGD_2.0_constrained": {
+      "accuracy": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "PGD_2.0_unconstrained": {
+      "accuracy": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "MI-FGSM_0.5_constrained": {
+      "accuracy": 0.889,
+      "f1": 0.8906403940886699,
+      "precision": 0.8776699029126214,
+      "recall": 0.904
+    },
+    "MI-FGSM_0.5_unconstrained": {
+      "accuracy": 0.826,
+      "f1": 0.8350189633375474,
+      "precision": 0.7938701923076923,
+      "recall": 0.8806666666666667
+    },
+    "MI-FGSM_1.0_constrained": {
+      "accuracy": 0.129,
+      "f1": 0.2262363044122002,
+      "precision": 0.2035162493340437,
+      "recall": 0.25466666666666665
+    },
+    "MI-FGSM_1.0_unconstrained": {
+      "accuracy": 0.086,
+      "f1": 0.15837937384898712,
+      "precision": 0.14675767918088736,
+      "recall": 0.172
+    },
+    "MI-FGSM_2.0_constrained": {
+      "accuracy": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    },
+    "MI-FGSM_2.0_unconstrained": {
+      "accuracy": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  },
+  "confidence_intervals": {
+    "Unconstrained Acc": {
+      "mean": 0.055825,
+      "ci_low": 0.048325,
+      "ci_high": 0.063675
+    },
+    "Constrained Acc": {
+      "mean": 0.07936666666666667,
+      "ci_low": 0.06999166666666667,
+      "ci_high": 0.08900833333333333
+    },
+    "Unconstrained F1": {
+      "mean": 0.1063691852413754,
+      "ci_low": 0.09281627463445645,
+      "ci_high": 0.12147777082028804
+    },
+    "Constrained F1": {
+      "mean": 0.14767230197745893,
+      "ci_low": 0.1314086798592455,
+      "ci_high": 0.16401468788249693
+    }
+  },
+  "feature_importance": {
+    "avg_token_length": 0.0,
+    "digit_ratio_url": 0.0,
+    "domain_entropy": 0.0,
+    "domain_length": 0.0,
+    "has_at_symbol": 0.0,
+    "has_double_slash_redirect": 0.0,
+    "has_ip_address": 0.0,
+    "has_port": 0.0,
+    "max_token_length": 0.0,
+    "num_digits_domain": 0.0,
+    "num_digits_url": 0.0,
+    "num_dots_domain": 0.0,
+    "num_hyphens_domain": 0.0023058490101346084,
+    "num_query_params": 0.0,
+    "num_slashes_path": 0.0,
+    "num_special_chars": 0.0,
+    "num_subdomains": 0.0,
+    "num_tokens": 0.0009340010162689593,
+    "num_underscores_url": 0.0,
+    "path_entropy": 0.0,
+    "path_length": 0.0,
+    "query_length": 0.0,
+    "special_char_ratio": 0.0,
+    "tld_is_common": 0.0,
+    "tld_length": 0.0,
+    "token_entropy": 0.0,
+    "url_entropy": 0.0,
+    "url_length": 0.0,
+    "uses_https": 0.0
+  },
+  "ablation": {
+    "All Features": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auc": 1.0
+    },
+    "Permitted Only": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auc": 1.0
+    },
+    "Dependent Only": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auc": 1.0
+    },
+    "All - Permitted": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auc": 1.0
+    }
+  },
+  "transferability": {
+    "MLP_to_MLP": 0.8406666666666667,
+    "MLP_to_RF": 0.9313333333333333,
+    "MLP_to_GB": 1.0,
+    "RF_to_RF": 0.0,
+    "RF_to_MLP": 0.0,
+    "RF_to_GB": 0.0,
+    "GB_to_GB": 0.0,
+    "GB_to_MLP": 0.0,
+    "GB_to_RF": 0.0
+  },
+  "adversarial_training": {
+    "clean": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "auc": 1.0
+    },
+    "robust_eps1.0": {
+      "accuracy": 0.20866666666666667,
+      "f1": 0.3278595696489241,
+      "precision": 0.28494094488188976,
+      "recall": 0.386
+    },
+    "robust_eps2.0": {
+      "accuracy": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0
+    }
+  }
+}
